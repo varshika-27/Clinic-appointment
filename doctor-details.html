@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Details - CarePlus Clinic</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .details-section {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .details-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+            margin: 25px 0;
+        }
+
+        .details-card h2 {
+            color: #075b80;
+        }
+
+        .details-card p {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .date-input {
+            padding: 12px;
+            width: 100%;
+            max-width: 350px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin: 15px 0 25px;
+        }
+
+        .slot-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .slot {
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .slot.available {
+            background: #d9f5e5;
+            color: #126b38;
+        }
+
+        .slot.available:hover {
+            background: #a9e9c3;
+        }
+
+        .slot.booked,
+        .slot.blocked,
+        .slot.past {
+            background: #e5e5e5;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        .slot.selected {
+            background: #08658b;
+            color: white;
+        }
+
+        .slot-message {
+            margin-top: 15px;
+            color: #075b80;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .details-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">CarePlus Clinic</a>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="appointment.html">Appointment</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="details-section">
+
+    <h1>Doctor Details</h1>
+
+    <div id="doctor-details" class="details-card">
+        Loading doctor details...
+    </div>
+
+    <h2>Choose Appointment Date</h2>
+
+    <input type="date" id="appointment-date" class="date-input">
+
+    <h2>Available Time Slots</h2>
+
+    <div id="slot-list" class="slot-container">
+        <p>Select a date to view available slots.</p>
+    </div>
+
+    <p id="slot-message" class="slot-message"></p>
+
+</main>
+
+<footer>
+    <p>© 2026 CarePlus Clinic</p>
+</footer>
+
+<script src="./data.js"></script>
+<script src="./slots.js"></script>
+<script src="./doctor-details.js"></script>
+
+</body>
+</html>
